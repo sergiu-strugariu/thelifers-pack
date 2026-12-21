@@ -1,0 +1,8 @@
+{
+  "id": "thelifers-hud-free",
+  "version": "1.0.0",
+  "title": "TheLifers HUD Free",
+  "entry": "index.html",
+  "permissions": ["app.call:thelifers.hud.free.*", "app.events:thelifers.hud.free.*"],
+  "sixm": { "kind": "hud", "width": 1920, "height": 1080 }
+}

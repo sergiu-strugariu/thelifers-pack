@@ -1,0 +1,13 @@
+[resource]
+id = "thelifers.hud.free"
+name = "TheLifers HUD Free"
+version = "1.0.0"
+description = "Ring-gauge HUD: health, armour, stamina, food, water, breath, arc speedometer and money. Fully configurable."
+authors = ["sergiu7.7"]
+scripts = ["main.lua"]
+config = "config.toml"
+permissions = ["sessions.read", "vitals.read", "world.read", "vehicles.read", "characters.data", "inventory.manage",
+               "ui.methods", "ui.events", "commands.register", "timers", "economy.read"]
+
+[client]
+ui = ["ui/hud"]

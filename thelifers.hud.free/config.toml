@@ -1,0 +1,126 @@
+# TheLifers HUD Free settings. After a change, run:  resource restart thelifers.hud.free
+# Colours are "#RRGGBB" or "#RRGGBBAA" (the last two digits are opacity: ff solid, 00 invisible).
+# A colour that is mistyped is ignored (the default is used) and the server log says which one.
+
+[general]
+scale = 1.0                        # size of the whole HUD (0.5 to 2.0)
+status_position = "bottom-center"  # vitals rings: top-left, top-center, top-right, bottom-left, bottom-center, bottom-right
+speedo_position = "bottom-right"   # speedometer, same choices
+speedo_offset_y = 270              # pixels it is lifted away from the edge, so it sits above the map (0 = against the edge)
+wallet_position = "top-left"       # cash and bank, same choices
+margin = 28                        # distance from the screen edge, in pixels
+show_labels = false                # a small word under each ring
+show_values = true                 # the number under each ring
+show_armour = true                 # the armour ring (always shown, empty without armour)
+show_needs = true                  # the food and water rings
+low_warning = 20                   # a ring pulses at or below this percentage (0 = never)
+
+[money]
+enabled = true
+currency = "USD"                   # same as roleplay.core
+
+[speedometer]
+enabled = true
+unit = "kmh"                       # "mph" or "kmh"
+max_speed = 280                    # where the dial is full, in the unit above
+show = "auto"                      # "auto" (in a vehicle), "vehicle" (only seats the server knows about), "always"
+auto_speed_mps = 9.0               # "auto": this fast (metres a second) for a second counts as driving
+hold_seconds = 5                   # "auto": stays up this long after you slow down (traffic lights)
+
+[stamina]
+# SixM has no stamina of its own: this is worked out from how fast you move on foot. It is display only
+# and does not stop anyone sprinting.
+sprint_speed_mps = 5.0             # faster than this on foot drains stamina
+vehicle_speed_mps = 9.0            # faster than this is not a person running (car, fall): no drain
+drain_per_second = 8
+regen_per_second = 12
+regen_pause_seconds = 1            # no recovery for this long after using stamina
+bonus_max = 50                     # food and drinks can lift stamina above 100 by up to this much (shown as 100+25)
+bonus_decay_per_second = 2         # the extra above 100 fades at this speed
+jump_cost = 10                     # per jump (0 = off)
+jump_height_m = 0.45               # how high you must rise and fall to count as a jump
+punch_cost = 6                     # per punch that lands on another player (0 = off)
+
+[breath]
+# SixM does not tell the server that you are in water, so this goes by your height. Stand at the
+# water's edge and use /hud-debug to check the sea level. Display only: the game handles drowning.
+enabled = true
+water_level = 0.0                  # z of the sea
+surface_margin_m = 0.4             # at or below water_level + this: in the water (the circle appears)
+under_depth_m = 0.8                # this far below the surface: head under, breath runs out
+seconds = 30                       # full to empty
+recover_seconds = 4                # empty to full
+
+# A pool or lake that is not at sea level:
+# [breath.zones.hotel_pool]
+# x = 0.0
+# y = 0.0
+# radius = 8.0
+# surface_z = 4.5
+
+[needs]
+food_minutes = 60                  # minutes from full to empty
+water_minutes = 45
+respawn_minimum = 50               # after a respawn, food and water are at least this
+
+# Items that refill with /use <id>. The ids are those of your shop resource (gameplay.shops).
+# food / water / stamina = how much it adds. boost_seconds = stamina costs half for this long.
+[items.water]
+water = 40
+stamina = 30
+boost_seconds = 30
+
+[items.sandwich]
+food = 35
+stamina = 20
+boost_seconds = 60
+
+# Heals can count as eating too (for example SixM's snack item). Use the item, type /hud-debug, and
+# put the "last heal cause" it shows between the quotes:
+# [heals."put-the-cause-here"]
+# food = 25
+# stamina = 30
+# boost_seconds = 30
+
+# ---- colours -------------------------------------------------------------------------------------
+# fill = the ring, track = the empty part of it
+[colors.health]
+fill = "#ff5c6c"
+track = "#ffffff1a"
+
+[colors.armour]
+fill = "#5cb8ff"
+track = "#ffffff1a"
+
+[colors.stamina]
+fill = "#b6f35c"
+track = "#ffffff1a"
+
+[colors.food]
+fill = "#ffb347"
+track = "#ffffff1a"
+
+[colors.water]
+fill = "#4fe0d0"
+track = "#ffffff1a"
+
+[colors.breath]
+fill = "#9ad1ff"
+track = "#ffffff1a"
+
+[colors.speedometer]
+fill = "#4fe0d0"
+track = "#ffffff1a"
+number = "#ffffff"
+unit = "#9aa7b5"
+redline = "#ff5c6c"
+
+[colors.text]
+value = "#ffffff"
+label = "#9aa7b5"
+warning = "#ff5c6c"
+
+# back = the glass behind each ring and the wallet, border = its thin outline
+[colors.panel]
+back = "#0d1218cc"
+border = "#ffffff1f"

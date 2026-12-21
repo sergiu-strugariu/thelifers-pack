@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>TheLifers HUD Free</title>
+  <link rel="stylesheet" href="hud.css">
+  <script src="/_msix/msix-ui.js"></script>
+  <script src="hud.js" defer></script>
+</head>
+<body>
+  <div id="hud" class="off">
+    <section id="rings" class="anchor"></section>
+
+    <section id="wallet" class="anchor" hidden>
+      <div class="pill"><span class="tag">CASH</span><b id="cash"></b></div>
+      <div class="pill"><span class="tag">BANK</span><b id="bank"></b></div>
+    </section>
+
+    <section id="speedo" class="anchor" hidden>
+      <div class="dial">
+        <svg viewBox="0 0 200 200" aria-hidden="true">
+          <path id="dtrack" class="track" d=""/>
+          <path id="dfill" class="fill" d=""/>
+          <g id="ticks"></g>
+        </svg>
+        <div class="read"><b id="speed">0</b><span id="unit">km/h</span></div>
+      </div>
+    </section>
+  </div>
+</body>
+</html>

@@ -1,0 +1,72 @@
+:root { --s: 1; --margin: 28px; }
+* { box-sizing: border-box; margin: 0; }
+html, body { background: transparent; overflow: hidden; width: 100%; height: 100%;
+  font-family: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif; }
+#hud { position: fixed; inset: 0; pointer-events: none; transition: opacity .35s ease, transform .35s ease;
+  color: var(--value, #fff); }
+#hud.off { opacity: 0; transform: translateY(6px); }
+
+.anchor { position: fixed; display: flex; transform: scale(var(--s)); }
+.anchor[hidden] { display: none; }
+.anchor[data-pos="top-left"]      { top: var(--margin); left: var(--margin); transform-origin: top left; }
+.anchor[data-pos="top-center"]    { top: var(--margin); left: 50%; transform: translateX(-50%) scale(var(--s)); transform-origin: top center; }
+.anchor[data-pos="top-right"]     { top: var(--margin); right: var(--margin); transform-origin: top right; }
+.anchor[data-pos="bottom-left"]   { bottom: var(--margin); left: var(--margin); transform-origin: bottom left; }
+.anchor[data-pos="bottom-center"] { bottom: var(--margin); left: 50%; transform: translateX(-50%) scale(var(--s)); transform-origin: bottom center; }
+.anchor[data-pos="bottom-right"]  { bottom: var(--margin); right: var(--margin); transform-origin: bottom right; }
+
+/* ---- rings ---- */
+#rings { gap: 10px; align-items: flex-end; }
+.ring { display: flex; flex-direction: column; align-items: center; gap: 4px; transition: opacity .25s, transform .25s; }
+.ring[hidden] { display: none; }
+.ring .disc { position: relative; width: 62px; height: 62px; border-radius: 50%;
+  background: var(--panel-back, #0d1218cc); border: 1px solid var(--border, #ffffff1f);
+  -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+  box-shadow: 0 6px 18px #0006, inset 0 1px 0 #ffffff14; }
+.ring.big .disc { width: 72px; height: 72px; }
+.ring svg.arc { position: absolute; inset: 0; width: 100%; height: 100%; transform: rotate(-90deg); }
+.ring circle { fill: none; stroke-width: 5; }
+.ring .t { stroke: var(--track, #ffffff1a); }
+.ring .f { stroke: var(--fill, #fff); stroke-linecap: round; transition: stroke-dashoffset .35s ease;
+  filter: drop-shadow(0 0 4px var(--fill, #fff)); }
+.ring .ico { position: absolute; inset: 0; display: grid; place-items: center; color: var(--fill, #fff); }
+.ring .ico svg { width: 44%; height: 44%; fill: none; stroke: currentColor; stroke-width: 1.8;
+  stroke-linecap: round; stroke-linejoin: round; }
+.ring .num { font-size: 12px; font-weight: 700; letter-spacing: .02em; color: var(--value, #fff);
+  text-shadow: 0 1px 3px #000a; min-height: 14px; }
+.ring .num small { font-size: 9px; color: var(--fill, #fff); margin-left: 1px; }
+.ring .lab { font-size: 9px; letter-spacing: .12em; text-transform: uppercase; color: var(--label, #9aa7b5);
+  text-shadow: 0 1px 3px #000a; }
+.no-values .num, .no-labels .lab { display: none; }
+.ring.plus .f { filter: drop-shadow(0 0 7px var(--fill, #fff)); }
+.ring.low .disc { animation: pulse 1s ease-in-out infinite; border-color: var(--warning, #ff5c6c); }
+.ring.low .ico { color: var(--warning, #ff5c6c); }
+@keyframes pulse { 50% { box-shadow: 0 0 0 4px #ff5c6c33, 0 6px 18px #0006; } }
+
+/* ---- wallet ---- */
+#wallet { flex-direction: column; gap: 6px; align-items: flex-start; }
+.pill { display: flex; align-items: center; gap: 10px; padding: 7px 14px; border-radius: 999px;
+  background: var(--panel-back, #0d1218cc); border: 1px solid var(--border, #ffffff1f);
+  -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); box-shadow: 0 6px 18px #0006; }
+.pill .tag { font-size: 9px; letter-spacing: .16em; color: var(--label, #9aa7b5); }
+.pill b { font-size: 16px; font-weight: 700; font-variant-numeric: tabular-nums; color: var(--value, #fff); }
+
+/* ---- speedometer ---- */
+#speedo .dial { position: relative; width: 160px; height: 160px; border-radius: 50%;
+  background: radial-gradient(circle at 50% 45%, var(--panel-back, #0d1218cc), #0d121899 70%);
+  border: 1px solid var(--border, #ffffff1f);
+  -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); box-shadow: 0 8px 24px #0007; }
+#speedo svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+#speedo path { fill: none; stroke-width: 9; stroke-linecap: round; }
+#speedo .track { stroke: var(--track, #ffffff1a); }
+#speedo .fill { stroke: var(--sfill, #4fe0d0); filter: drop-shadow(0 0 5px var(--sfill, #4fe0d0)); }
+#speedo line { stroke: #ffffff33; stroke-width: 1.5; }
+#speedo.redline .fill { stroke: var(--redline, #ff5c6c); filter: drop-shadow(0 0 6px var(--redline, #ff5c6c)); }
+#speedo .read { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; padding-top: 6px; }
+#speedo .read b { font-size: 44px; line-height: 1; font-weight: 700; font-variant-numeric: tabular-nums; color: var(--number, #fff);
+  text-shadow: 0 2px 8px #0009; }
+#speedo .read span { margin-top: 4px; font-size: 11px; letter-spacing: .2em; text-transform: uppercase; color: var(--unit, #9aa7b5); }
+
+/* the speedometer can be lifted away from its edge (speedo_offset_y), e.g. above a map */
+#speedo[data-pos^="bottom"] { margin-bottom: var(--oy, 0px); }
+#speedo[data-pos^="top"] { margin-top: var(--oy, 0px); }
